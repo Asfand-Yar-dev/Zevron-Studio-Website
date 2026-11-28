@@ -8,6 +8,7 @@ export const SOCIALS = [
   { label: "LinkedIn", href: "https://www.linkedin.com/company/zevron-studio", icon: "linkedin" },
   { label: "GitHub", href: "https://github.com/zevronstudio", icon: "github" },
   { label: "Instagram", href: "https://www.instagram.com/zevronstudio/", icon: "instagram" },
+  { label: "Facebook", href: "https://www.facebook.com/zevronstudio", icon: "facebook" },
 ] as const;
 
 // WhatsApp: put your number here with country code — digits, spaces or "+" are all fine,
@@ -147,7 +148,7 @@ export const SERVICES: Service[] = [
     visual: "web",
     tagline: "Fast, scalable websites and web applications built on a solid foundation.",
     overview:
-      "We design and engineer websites and web applications that load fast, are easy to find and stay easy to grow. Every build starts with architecture — content structure, performance and the integrations your business depends on — so the site keeps working as you scale.",
+      "We design and engineer websites and web applications that load fast, are easy to find and stay easy to grow. Every build starts with architecture content structure, performance and the integrations your business depends on — so the site keeps working as you scale.",
     build: [
       { title: "Company & marketing websites", text: "High-performance sites that present your brand clearly and turn visitors into enquiries." },
       { title: "Web applications", text: "Customer portals, SaaS products and interactive platforms that run in the browser." },
@@ -367,7 +368,7 @@ export const GUARANTEE = {
   subtitle: "Real numbers, honest timelines and nothing hidden.",
   stats: [
     { value: "24/7", title: "Always-On AI", text: "Your AI assistant answers customers around the clock." },
-    { value: "2–7", title: "Days to Launch", text: "A quick, focused setup with no unnecessary extras." },
+    { value: "7–15", title: "Days to Launch", text: "A quick, focused setup with no unnecessary extras." },
     { value: "100%", title: "Demo Before Payment", text: "You see a working version before paying anything." },
   ],
   cta: "Get Your Free Demo",
@@ -377,7 +378,7 @@ export const GUARANTEE = {
 // Q5/Q6: add your real price range and payment methods when you're ready.
 export const FAQ = {
   label: "FAQ",
-  titleLines: ["Questions,", "answered"],
+  titleLines: ["Questions", "answered"],
   subtitle: "Everything you need to know before we start working together.",
   items: [
     {
@@ -402,7 +403,7 @@ export const FAQ = {
     },
     {
       q: "How do I pay?",
-      a: "Payment terms are agreed in your proposal before any work begins, and you only pay after you've seen and approved your demo. We'll confirm the payment method that works best for you.",
+      a: "Payment terms are agreed in your proposal before any work begins. We'll confirm the payment method that works best for you.",
     },
     {
       q: "Is AI actually useful for a small business?",
