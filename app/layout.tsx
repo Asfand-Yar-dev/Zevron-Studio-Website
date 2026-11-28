@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   description,
   applicationName: "Zevron Studio",
-  keywords: ["AI engineering", "custom software", "web architecture", "agentic systems", "AI automation", "Next.js"],
+  keywords: ["AI engineering", "custom software", "web architecture", "agentic systems", "AI automation"],
   openGraph: {
     type: "website",
     title: "Zevron Studio — Build what comes next.",
