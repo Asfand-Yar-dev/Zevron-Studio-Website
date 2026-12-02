@@ -5,6 +5,9 @@ import "./globals.css";
 import { ScrollManager } from "@/components/nav/ScrollManager";
 import { IntroLoader } from "@/components/intro/IntroLoader";
 import { INTRO_SCRIPT } from "@/components/intro/introScript";
+import { CONTACT_EMAIL, SOCIALS } from "@/lib/content";
+
+const SITE_URL = "https://www.zevronstudio.com";
 
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk", display: "swap" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -19,6 +22,10 @@ const description =
   "Zevron Studio is an independent technology and AI engineering studio building digital products, custom software, agentic systems and AI automation.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  alternates: {
+    canonical: "/",
+  },
   title: {
     default: "Zevron Studio ",
     template: "%s — Zevron Studio",
@@ -28,6 +35,7 @@ export const metadata: Metadata = {
   keywords: ["AI engineering", "custom software", "web architecture", "agentic systems", "AI automation"],
   openGraph: {
     type: "website",
+    url: SITE_URL,
     title: "Zevron Studio — Build what comes next.",
     description,
     siteName: "Zevron Studio",
@@ -48,8 +56,11 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "Zevron Studio",
+  url: SITE_URL,
+  email: CONTACT_EMAIL,
   slogan: "Speed. Structure. Scale.",
   description,
+  sameAs: SOCIALS.map((s) => s.href),
   knowsAbout: ["Web Architecture", "Custom Software Development", "Agentic Systems", "AI Automation"],
 };
 
