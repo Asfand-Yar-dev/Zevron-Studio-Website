@@ -120,9 +120,6 @@ export function Hero() {
             </p>
             <div className="flex flex-wrap items-start justify-center gap-3 lg:col-span-6 lg:col-start-7 lg:justify-end">
               <ButtonLink href={CONTACT_PATH}>Let&rsquo;s Build Something</ButtonLink>
-              <ButtonLink href="#work" variant="secondary">
-                Explore Our Work
-              </ButtonLink>
             </div>
           </div>
         </div>
