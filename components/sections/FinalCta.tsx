@@ -40,13 +40,6 @@ export function FinalCta() {
             <ButtonLink href={CONTACT_PATH} size="lg">
               Start a Project
             </ButtonLink>
-            {CONTACT_EMAIL && (
-              <a href={`mailto:${CONTACT_EMAIL}`} className="label group flex items-center gap-3 text-muted">
-                <span>Direct line</span>
-                <span className="h-px w-8 bg-line transition-all duration-500 ease-precise group-hover:w-14 group-hover:bg-cyan" />
-                <span className="text-silver transition-colors group-hover:text-white">{CONTACT_EMAIL}</span>
-              </a>
-            )}
           </div>
         </div>
       </div>

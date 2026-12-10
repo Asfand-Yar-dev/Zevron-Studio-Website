@@ -22,14 +22,18 @@ const linkClass = "text-sm text-silver transition-colors duration-300 hover:text
 function ContactRow({ icon, caption, value }: { icon: React.ReactNode; caption: string; value: string }) {
   return (
     <>
-      <span className="relative flex h-11 w-11 shrink-0 items-center justify-center text-silver transition-colors duration-300 group-hover/row:text-black">
+      <span className="relative flex h-9 w-9 shrink-0 items-center justify-center text-silver transition-colors duration-300 group-hover/row:text-black lg:h-11 lg:w-11">
         <span aria-hidden className="chamfer absolute inset-0 bg-signal opacity-0 transition-opacity duration-300 group-hover/row:opacity-100" />
         <span aria-hidden className="chamfer-frame absolute inset-0 bg-line transition-colors duration-300 group-hover/row:bg-signal" />
         {icon}
       </span>
       <span className="flex min-w-0 flex-col gap-1">
-        <span className="label text-[0.55rem] text-muted">{caption}</span>
-        <span className="text-sm text-silver transition-colors duration-300 group-hover/row:text-white">{value}</span>
+        <span className="label text-[0.6rem] text-silver transition-colors duration-300 group-hover/row:text-white lg:text-[0.55rem] lg:text-muted">
+          {caption}
+        </span>
+        <span className="hidden text-sm text-silver transition-colors duration-300 group-hover/row:text-white lg:inline">
+          {value}
+        </span>
       </span>
     </>
   );
@@ -74,7 +78,7 @@ export function Footer() {
                 </li>
               ))}
             </Column>
-            <Column title="Legal" className="col-span-2 lg:col-span-1">
+            <Column title="Legal">
               {LEGAL_PAGES.map((p) => (
                 <li key={p.slug}>
                   <Link href={legalHref(p.slug)} className={linkClass}>
@@ -83,13 +87,17 @@ export function Footer() {
                 </li>
               ))}
             </Column>
-            <div className="col-span-2 lg:col-span-1">
+            <div>
               <h2 className="label text-[0.6rem] text-muted">Contact</h2>
-              {/* Centred as one block on mobile so the icon column stays aligned. */}
-              <ul className="mx-auto mt-5 grid w-fit gap-4 lg:mx-0">
+              {/* Mobile: icon-only vertical column in 2x2 grid. Desktop: icon + label rows. */}
+              <ul className="mx-auto mt-5 grid w-fit gap-3 lg:mx-0 lg:gap-4">
                 {CONTACT_EMAIL && (
                   <li>
-                    <a href={`mailto:${CONTACT_EMAIL}`} className="group/row flex items-center gap-4 text-left">
+                    <a
+                      href={`mailto:${CONTACT_EMAIL}`}
+                      aria-label={`Email: ${CONTACT_EMAIL}`}
+                      className="group/row flex items-center gap-2.5 text-left lg:gap-4"
+                    >
                       <ContactRow icon={<Mail aria-hidden className="relative h-[18px] w-[18px]" />} caption="Email" value={CONTACT_EMAIL} />
                     </a>
                   </li>
@@ -100,7 +108,8 @@ export function Footer() {
                       href={WHATSAPP_HREF}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group/row flex items-center gap-4 text-left"
+                      aria-label="WhatsApp: Chat with us"
+                      className="group/row flex items-center gap-2.5 text-left lg:gap-4"
                     >
                       <ContactRow
                         icon={<SocialIcon name="whatsapp" className="relative h-[18px] w-[18px]" />}
@@ -111,7 +120,11 @@ export function Footer() {
                   </li>
                 )}
                 <li>
-                  <Link href={CONTACT_PATH} className="group/row flex items-center gap-4 text-left">
+                  <Link
+                    href={CONTACT_PATH}
+                    aria-label="New project: Start a project"
+                    className="group/row flex items-center gap-2.5 text-left lg:gap-4"
+                  >
                     <ContactRow
                       icon={<ArrowUpRight aria-hidden className="relative h-[18px] w-[18px]" />}
                       caption="New project"

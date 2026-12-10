@@ -41,6 +41,7 @@ function GlassShell({ tone, frame = "bg-white/15" }: { tone: Tone; frame?: strin
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [active, setActive] = useState<string>("home");
   const pathname = usePathname();
   const tone: Tone = open ? "solid" : scrolled ? "scrolled" : "clear";
@@ -50,11 +51,19 @@ export function Navbar() {
   const current = pageLink ? pageLink.id : pathname === "/" ? active : null;
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      const contact = document.getElementById("contact");
+      const footer = document.querySelector("footer");
+      const hideAt = window.innerHeight * 0.35;
+      const inContactOrBelow = contact ? contact.getBoundingClientRect().top <= hideAt : false;
+      const inFooter = footer ? footer.getBoundingClientRect().top <= hideAt : false;
+      setHidden(inContactOrBelow || inFooter);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     // Homepage sections matching a nav item take part in scroll tracking (Services included,
@@ -93,7 +102,11 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
+    <header
+      className={`fixed inset-x-0 top-0 z-50 px-3 pt-3 transition-opacity duration-500 ease-precise sm:px-5 sm:pt-4 ${
+        hidden && !open ? "pointer-events-none opacity-0" : "opacity-100"
+      }`}
+    >
       {/* Three detached pieces: logo (left), menu capsule (centre of the screen), CTA (right). */}
       <nav aria-label="Primary" className="relative mx-auto flex h-14 max-w-[1400px] items-center justify-between gap-3">
         <Link
@@ -176,7 +189,7 @@ export function Navbar() {
               className="relative flex h-full items-center gap-3 px-4 lg:hidden"
             >
               <GlassShell tone={tone} />
-              <span className="label relative text-silver">{open ? "Close" : "Menu"}</span>
+              <span className="label relative text-silver"></span>
               <span aria-hidden className="relative block h-3 w-6">
                 <span
                   className={`absolute left-0 h-px w-6 bg-white transition-transform duration-500 ease-precise ${
@@ -213,7 +226,7 @@ export function Navbar() {
               >
                 <span className="flex items-baseline gap-4">
                   <span className="label text-signal">0{i + 1}</span>
-                  <span className="font-display text-[clamp(2rem,9.5vw,2.75rem)] font-semibold tracking-tight text-white sm:text-6xl">
+                  <span className="font-display text-[clamp(1.5rem,7vw,2rem)] font-semibold tracking-tight text-white sm:text-4xl">
                     {link.label}
                   </span>
                 </span>
@@ -222,24 +235,22 @@ export function Navbar() {
             </li>
           ))}
         </ul>
-        <div className="relative mt-auto flex flex-col gap-6 pt-6">
-          <Link
-            href={CONTACT_PATH}
-            onClick={() => setOpen(false)}
-            className="relative flex h-16 items-center justify-between px-6 font-display text-lg font-semibold text-black"
-          >
-            <span aria-hidden className="chamfer absolute inset-0 bg-signal" />
-            <span className="relative">Let&rsquo;s Build</span>
-            <ArrowUpRight aria-hidden className="relative h-5 w-5" />
-          </Link>
-          <div className="label flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-muted">
-            {CONTACT_EMAIL && (
-              <a href={`mailto:${CONTACT_EMAIL}`} className="text-silver hover:text-cyan">
-                {CONTACT_EMAIL}
-              </a>
-            )}
-            <span>Speed. Structure. Scale.</span>
-          </div>
+        <Link
+          href={CONTACT_PATH}
+          onClick={() => setOpen(false)}
+          className="relative mt-6 flex h-14 shrink-0 items-center justify-between px-6 font-display text-lg font-semibold text-black sm:h-16"
+        >
+          <span aria-hidden className="chamfer absolute inset-0 bg-signal" />
+          <span className="relative">Let&rsquo;s Build</span>
+          <ArrowUpRight aria-hidden className="relative h-5 w-5" />
+        </Link>
+        <div className="label relative mt-auto flex flex-wrap items-center justify-between gap-x-6 gap-y-2 pt-6 text-muted">
+          {CONTACT_EMAIL && (
+            <a href={`mailto:${CONTACT_EMAIL}`} className="text-silver hover:text-cyan">
+              {CONTACT_EMAIL}
+            </a>
+          )}
+          <span>Speed. Structure. Scale.</span>
         </div>
       </div>
     </header>
