@@ -1,0 +1,33 @@
+# Zevron Studio
+
+> Independent technology and AI engineering studio building digital products, custom software, agentic systems, and AI automation.
+
+- Website: https://www.zevronstudio.com
+- Tagline: Speed. Structure. Scale.
+- Email: zevronstudio@gmail.com
+- WhatsApp: +92 331 0329489
+- Location: Serving Pakistan and global clients
+
+## Services
+
+- [Web Architecture](https://www.zevronstudio.com/services#web-architecture): High-performance websites, SaaS web applications, online stores, CMS-powered platforms, landing pages, and redesigns/migrations.
+- [Custom Software](https://www.zevronstudio.com/services#custom-software): Purpose-built dashboards & analytics, internal tools, client/partner portals, business management systems, APIs & integrations, and legacy replacement.
+- [Agentic Systems](https://www.zevronstudio.com/services#agentic-systems): AI assistants on your knowledge, RAG knowledge agents, task-executing agents, multi-agent workflows, in-product AI features, and evaluation & guardrails.
+- [AI Automation](https://www.zevronstudio.com/services#ai-automation): Lead & enquiry handling, document processing, reporting automation, app & CRM sync, customer communication flows, and approval/back-office workflows.
+
+## Key Pages
+
+- [Home](https://www.zevronstudio.com/): Studio overview, services, process, guarantee, team, and FAQ.
+- [Services](https://www.zevronstudio.com/services): Detailed breakdown of what we build, what is included, and our technical stack.
+- [Contact](https://www.zevronstudio.com/contact): Start a project or request a working demo before payment.
+- [Privacy Policy](https://www.zevronstudio.com/legal/privacy-policy)
+- [Terms of Service](https://www.zevronstudio.com/legal/terms)
+- [Cookie Policy](https://www.zevronstudio.com/legal/cookie-policy)
+- [Fair Usage Policy](https://www.zevronstudio.com/legal/fair-usage)
+
+## Social Profiles
+
+- LinkedIn: https://www.linkedin.com/company/zevron-studio
+- GitHub: https://github.com/zevronstudio
+- Instagram: https://www.instagram.com/zevronstudio/
+- Facebook: https://www.facebook.com/zevronstudio
