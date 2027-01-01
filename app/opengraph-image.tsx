@@ -29,8 +29,9 @@ export default function OpenGraphImage() {
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
-          <div style={{ fontSize: "84px", fontWeight: 700, letterSpacing: "-0.04em", lineHeight: 0.95 }}>
-            Build what <span style={{ color: "#ea6506" }}>comes next.</span>
+          <div style={{ display: "flex", gap: "20px", fontSize: "84px", fontWeight: 700, letterSpacing: "-0.04em", lineHeight: 0.95 }}>
+            <span>Build what</span>
+            <span style={{ color: "#ea6506" }}>comes next.</span>
           </div>
           <div style={{ fontSize: "28px", color: "#c7cdd4", maxWidth: "820px", lineHeight: 1.35 }}>
             Independent technology and AI engineering studio — Web Architecture, Custom Software, Agentic Systems &amp; AI Automation.
